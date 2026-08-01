@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: #fff0f3;
+      color: #4a4a4a;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Pantalla de bienvenida (Para desbloquear el audio automáticamente) */
+    #start-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #fff0f3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .heart-btn {
+      background-color: #ffb3c1;
+      color: #590d22;
+      border: none;
+      padding: 18px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 117, 143, 0.4);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      margin-top: 20px;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.05);
+      background-color: #ff758f;
+      color: #ffffff;
+    }
+
+    /* Contenido Principal */
+    .container {
+      max-width: 450px;
+      width: 100%;
+      padding: 20px 15px 40px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #c9184a;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      font-style: italic;
+      margin-bottom: 25px;
+      color: #800f2f;
+      font-size: 0.95rem;
+    }
+
+    /* Galería */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      width: 100%;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 20px rgba(164, 22, 26, 0.08);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-text {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #590d22;
+    }
+
+    .card-date {
+      font-weight: bold;
+      color: #ff4d6d;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #c9184a;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de Bienvenida -->
+  <div id="start-overlay">
+    <h2 style="color: #c9184a; margin-bottom: 10px;">Para ti con mucho amor ❤️</h2>
+    <p style="color: #800f2f; font-size: 0.95rem;">Tengo algo especial para mostrarte...</p>
+    <button class="heart-btn" onclick="iniciarExperiencia()">Haz clic para abrir ✨</button>
+  </div>
+
+  <!-- Contenido de la Galería -->
+  <div class="container">
+    <h1>Nuestros Momentos Especiales ❤️</h1>
+    <p class="subtitle">Feliz Día de la Novia</p>
+
+    <!-- Reproductor Invisible (Sin atributo 'controls') -->
+    <audio id="miMusica" preload="auto">
+      <source src="Cupid's Chokehold   Breakfast in America.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="gallery">
+      <div class="card">
+        <img src="foto1.png" alt="Recuerdo 1">
+        <div class="card-text">
+          <span class="card-date">Recuerdito</span>
+          Cuando te llame y de la nada te andabas maquillando como el wey de JJK JAJAJAJA que linda
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="foto2.png" alt="Recuerdo 2">
+        <div class="card-text">
+          <span class="card-date">Momento Especial</span>
+          Se me hizo cute ver tu main alli con el paisaje y no pude evitar no tomarte fotito.
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="foto3.png" alt="Recuerdo 3">
+        <div class="card-text">
+          <span class="card-date">Siempre Juntos</span>
+          Por tu expresion me da la impresion que dije alguna pendejez y me anda sjuzgando con la mirada e_e
+        </div>
+      </div>
+    </div>
+
+    <footer>¡Te amo mucho Gorrioncito ✨</footer>
+  </div>
+
+  <script>
+    const audio = document.getElementById('miMusica');
+    const tiempoInicio = 207; // 3:27 en segundos
+    const tiempoFin = 235;    // 3:55 en segundos
+
+    function iniciarExperiencia() {
+      // Oculta la pantalla inicial
+      document.getElementById('start-overlay').classList.add('hidden');
+
+      // Va directamente al segundo 3:27 y reproduce
+      audio.currentTime = tiempoInicio;
+      audio.play().catch(error => {
+        console.log("Audio play error:", error);
+      });
+    }
+
+    // Bucle para repetir el trozo entre 3:27 y 3:55
+    audio.addEventListener('timeupdate', () => {
+      if (audio.currentTime >= tiempoFin) {
+        audio.currentTime = tiempoInicio;
+      }
+    });
+  </script>
+
+</body>
+</html>
